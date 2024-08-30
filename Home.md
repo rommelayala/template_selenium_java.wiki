@@ -14,6 +14,7 @@
 ### Archivos principales
 
 src/test/java/com/example/runners/RunCucumberTest.java -> Gestionado por TESTNG y le Indicas al framework donde estan los archivos feature y los stepDefinitions
+
 ![image](https://github.com/user-attachments/assets/8ca647cd-6f38-4909-b794-e51faab3829e)
 
 src/test/java/com/example/testScripts/SeleniumSpec.java
