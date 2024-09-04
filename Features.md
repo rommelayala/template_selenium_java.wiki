@@ -1,4 +1,82 @@
-# ✅ Corrige el default search engine en chrome
+----------------------------------------------------------------------------------------------------------------
+✅ ## Generar un reporte en allure por cada ejecucion que tenga por nombre dd-mm-aaaa HH:MM:SS  
+Preconditions
+- Debe existir la carpeta target/allure-results
+  si no existe ejecuta los test
+  ````shell
+  mvn test -Dbrowser=firefox_headless -Denv=test
+  ````
+- Debe existir steps validos src/test/resources/features/login.feature
+
+Ejecucion  
+
+1.- Luego de que exista target/allure-results, vamos a usar este comando   
+  ````shell
+  mvn allure:report -Dallure.results.directory=target/allure-results -Dallure.report.directory=target/site/allure-maven-plugin
+  ````
+  Detalles del comando:
+
+  mvn allure:report: Ejecuta la meta report del plugin de Allure, encargada de generar el reporte.  
+  -Dallure.results.directory=target/allure-results: Especifica el directorio donde se encuentran los resultados de las pruebas. Si no se especifica, el plugin buscará en el directorio predeterminado (target/allure-results).  
+  -Dallure.report.directory=target/site/allure-maven-plugin: Especifica el directorio de salida para el reporte generado. Si no se especifica, el reporte se generará en el directorio predeterminado (target/site/allure-maven-plugin).  
+  Para nuestro caso  
+  ````shell
+  mvn allure:report
+  ````  
+2.- Desde el directorio target ejecutar a veces vas a necesitar el --clean "allure generate --clean allure-results" 
+  ````shell
+  allure generate allure-results
+  ````  
+3.- Copia el contenido de target/allure-report/history que previamente se ha generado con el comando anterior a la carpeta target/allure-results, sino existe /history copia la carpeta completa
+
+4.- Levanta el allure server
+  ````shell
+    mvn allure:serve
+  ````  
+
+----------------------------------------------------------------------------------------------------------------
+✅ ## Corregir la generacion de reports
+No se estaban generando los reportes correctamente  
+Para eso actualicé
+en el pom
+````
+<properties>
+    <allure-testng.version>2.27.0</allure-testng.version> <-- version anterior 2.27.0
+</properties>
+        .
+        .
+        .
+ <dependency>
+    <groupId>io.qameta.allure</groupId>
+    <artifactId>allure-cucumber7-jvm</artifactId> <---Actualice la antigua version <artifactId>allure-cucumber5-jvm</artifactId>
+    <version>2.21.0</version>
+</dependency>
+````
+en el RunCucumberTest.java añadí mas plugins
+````
+ plugin = {
+      "pretty",
+      "html:target/cucumber-reports.html",
+      "json:target/cucumber-reports/cucumber.json",
+      "rerun:target/cucumber-reports/rerun.txt",
+      "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm" <--
+    })
+````
+OJO: 
+- Antes de Ejecutar el server, primero ejecuta los test
+- Para ver los test en el reporte de Allure, primero ejecuta 
+  ````
+  - mvn allure:report
+  ````
+  y luego de compilar el reporte levanta el servidor 
+  ````
+  - mvn allure:serve
+  ````
+  ### Links
+- https://allurereport.org/docs/testng-reference/
+
+----------------------------------------------------------------------------------------------------------------
+✅ ## Corrige el default search engine en chrome
 
 ````
 -> chromeOptions.addArguments("-disable-search-engine-choice-screen");
@@ -8,9 +86,9 @@ chromeOptions.addArguments("--disable-popup-blocking");
 chromeOptions.addArguments("--disable-notifications");
 ````
 ----------------------------------------------------------------------------------------------------------------
-✅ Refactoriza metodos para tener métodos genéricos de encontrar web elements
+✅ ## Refactoriza metodos para tener métodos genéricos de encontrar web elements
 ----------------------------------------------------------------------------------------------------------------
-# ✅ Integrar Cucumber  
+✅ ## Integrar Cucumber  
 TENER EN CUENTA QUE ESTAMOS INTEGRANDO CUCUMBER-TESTNG  
 Para integrar cucumber:
 1 añadir dependencias al POM
@@ -103,7 +181,7 @@ Feature: Login Functionality
 
 ````
 ----------------------------
-# ✅ Usar linea de comandos para ejecutar archivo properties de un environment  
+✅ ## Usar linea de comandos para ejecutar archivo properties de un environment  
 Los archivos properties en src/main/resources/{test}_environment.properties se modelan con estas clases clases [Environment.java](src%2Fmain%2Fjava%2Fcom%2Fexample%2Fproperties%2FEnvironment.java) (src/main/java/com/example/properties/Environment.java) y [EnvironmentProperties.java](src%2Fmain%2Fjava%2Fcom%2Fexample%2Fproperties%2FEnvironmentProperties.java), para poder usarlo   
 1 Crea tu archivo properties [test_environment.properties](src%2Fmain%2Fresources%2Ftest_environment.properties)
 ````properties
@@ -141,13 +219,16 @@ public class HomePage extends AbstractPageBase {
     return this;
   }
 ````
+
 lanza tus test 
+
 ````shell
 mvn clean test -Denv=test
 ````
 
 -----------------------------------
-# ✅ Usar linea de comandos para levantar el browser
+✅ ## Usar linea de comandos para levantar el browser. 
+
 + Es posible usar diferentes browsers ya definidos en esta clase src/test/java/com/example/utils/Browser.java.
 ````
 CHROME, FIREFOX, EDGE, CHROME_HEADLESS, FIREFOX_HEADLESS
