@@ -15,7 +15,7 @@
 
 src/test/java/com/example/runners/RunCucumberTest.java -> Gestionado por TESTNG y le Indicas al framework donde estan los archivos feature y los stepDefinitions
 
-![image](https://github.com/user-attachments/assets/8ca647cd-6f38-4909-b794-e51faab3829e)
+![imagen](https://github.com/user-attachments/assets/79bed76c-eb5a-49e0-a595-8d855a2af02c)
 
 src/test/java/com/example/testScripts/SeleniumSpec.java
 Van todos los metodos relacionados con Selenium Web esta extiende la clase WebDriverSetup que es la que inicializa y configura el webdriver el cual esta diseñado para ser unico por Thread, tambien es la que cierra el browser
