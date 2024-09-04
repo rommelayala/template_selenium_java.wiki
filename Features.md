@@ -1,6 +1,6 @@
 ----------------------------------------------------------------------------------------------------------------
-✅ ## Generar un reporte en allure por cada ejecucion que tenga por nombre dd-mm-aaaa HH:MM:SS  
-Preconditions
+## Generar un reporte en allure por cada ejecucion que tenga por nombre dd-mm-aaaa HH:MM:SS ✅   
+### Preconditions
 - Debe existir la carpeta target/allure-results
   si no existe ejecuta los test
   ````shell
@@ -8,7 +8,7 @@ Preconditions
   ````
 - Debe existir steps validos src/test/resources/features/login.feature
 
-Ejecucion  
+### Ejecucion  
 
 1.- Luego de que exista target/allure-results, vamos a usar este comando   
   ````shell
@@ -16,9 +16,10 @@ Ejecucion
   ````
   Detalles del comando:
 
-  mvn allure:report: Ejecuta la meta report del plugin de Allure, encargada de generar el reporte.  
-  -Dallure.results.directory=target/allure-results: Especifica el directorio donde se encuentran los resultados de las pruebas. Si no se especifica, el plugin buscará en el directorio predeterminado (target/allure-results).  
-  -Dallure.report.directory=target/site/allure-maven-plugin: Especifica el directorio de salida para el reporte generado. Si no se especifica, el reporte se generará en el directorio predeterminado (target/site/allure-maven-plugin).  
+  **mvn allure:report**: Ejecuta la meta report del plugin de Allure, encargada de generar el reporte.  
+  **-Dallure.results.directory**=target/allure-results: Especifica el directorio donde se encuentran los resultados de las pruebas. Si no se especifica, el plugin buscará en el directorio predeterminado (target/allure-results).  
+  **-Dallure.report.directory=target/site/allure-maven-plugin:** Especifica el directorio de salida para el reporte generado. Si no se especifica, el reporte se generará en el directorio predeterminado (target/site/allure-maven-plugin).  
+  
   Para nuestro caso  
   ````shell
   mvn allure:report
@@ -35,7 +36,7 @@ Ejecucion
   ````  
 
 ----------------------------------------------------------------------------------------------------------------
-✅ ## Corregir la generacion de reports
+## Corregir la generacion de reports ✅ 
 No se estaban generando los reportes correctamente  
 Para eso actualicé
 en el pom
@@ -76,7 +77,7 @@ OJO:
 - https://allurereport.org/docs/testng-reference/
 
 ----------------------------------------------------------------------------------------------------------------
-✅ ## Corrige el default search engine en chrome
+## Corrige el default search engine en chrome ✅  
 
 ````
 -> chromeOptions.addArguments("-disable-search-engine-choice-screen");
@@ -86,9 +87,9 @@ chromeOptions.addArguments("--disable-popup-blocking");
 chromeOptions.addArguments("--disable-notifications");
 ````
 ----------------------------------------------------------------------------------------------------------------
-✅ ## Refactoriza metodos para tener métodos genéricos de encontrar web elements
+## Refactoriza metodos para tener métodos genéricos de encontrar web elements ✅   
 ----------------------------------------------------------------------------------------------------------------
-✅ ## Integrar Cucumber  
+## Integrar Cucumber ✅.  
 TENER EN CUENTA QUE ESTAMOS INTEGRANDO CUCUMBER-TESTNG  
 Para integrar cucumber:
 1 añadir dependencias al POM
@@ -181,7 +182,7 @@ Feature: Login Functionality
 
 ````
 ----------------------------
-✅ ## Usar linea de comandos para ejecutar archivo properties de un environment  
+## Usar linea de comandos para ejecutar archivo properties de un environment ✅   
 Los archivos properties en src/main/resources/{test}_environment.properties se modelan con estas clases clases [Environment.java](src%2Fmain%2Fjava%2Fcom%2Fexample%2Fproperties%2FEnvironment.java) (src/main/java/com/example/properties/Environment.java) y [EnvironmentProperties.java](src%2Fmain%2Fjava%2Fcom%2Fexample%2Fproperties%2FEnvironmentProperties.java), para poder usarlo   
 1 Crea tu archivo properties [test_environment.properties](src%2Fmain%2Fresources%2Ftest_environment.properties)
 ````properties
@@ -227,7 +228,7 @@ mvn clean test -Denv=test
 ````
 
 -----------------------------------
-✅ ## Usar linea de comandos para levantar el browser. 
+## Usar linea de comandos para levantar el browser ✅    
 
 + Es posible usar diferentes browsers ya definidos en esta clase src/test/java/com/example/utils/Browser.java.
 ````
