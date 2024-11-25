@@ -11,9 +11,10 @@ src/test/java/com/example/properties/EnvironmentProperties.java
 Tienes getSystemProperty y setSystemProperty para guardar variables al Syystem
 
 ***
-### Estructura inicial
+### Estructura 
 
-![image](https://github.com/user-attachments/assets/c7030236-8e96-42d3-a507-e8e8c84b3a9a)
+![imagen](https://github.com/user-attachments/assets/b1b8a22b-87f8-4454-83bf-8f7b33d2d37d)
+
 
 ***
 ### Archivos principales
