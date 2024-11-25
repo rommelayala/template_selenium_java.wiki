@@ -2,12 +2,15 @@
 
 ***
 ### Para leer los archivos properties:  
-src/test/java/com/example/properties/EnvironmentProperties.java
 
+![image](https://github.com/user-attachments/assets/633683fa-d69c-438a-9d63-f1020618b606)
 
 ***
+### Estructura inicial
 
+![image](https://github.com/user-attachments/assets/c7030236-8e96-42d3-a507-e8e8c84b3a9a)
 
+***
 ### Archivos principales
 
 src/test/java/com/example/runners/RunCucumberTest.java -> Gestionado por TESTNG y le Indicas al framework donde estan los archivos feature y los stepDefinitions
