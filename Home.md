@@ -1,9 +1,14 @@
 # Arquitectura.
 
 ***
-### Para leer los archivos properties:  
+### Para leer los archivos properties: 
+![imagen](https://github.com/user-attachments/assets/a04c81ef-742d-4615-aa20-cf4e8b09e4be)
+ 
+Desde este metodo: initializeProperties() Se cargan los properties al System
 
-![image](https://github.com/user-attachments/assets/633683fa-d69c-438a-9d63-f1020618b606)
+src/test/java/com/example/properties/EnvironmentProperties.java
+
+Tienes getSystemProperty y setSystemProperty para guardar variables al Syystem
 
 ***
 ### Estructura inicial
